@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DarCrasher</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+color:#fff;
+}
+
+/* FRAME */
+.container{
+width:360px;
+height:720px;
+border:3px solid #fff;
+border-radius:40px;
+padding:30px;
+display:flex;
+flex-direction:column;
+align-items:center;
+position:relative;
+}
+
+/* LOGO */
+.logo{
+width:160px;
+height:160px;
+border-radius:50%;
+border:3px solid #fff;
+overflow:hidden;
+margin-top:10px;
+margin-bottom:20px;
+}
+.logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* TITLE */
+h1{
+font-size:34px;
+letter-spacing:4px;
+text-align:center;
+margin-bottom:25px;
+}
+.sub{
+font-size:20px;
+letter-spacing:3px;
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:15px;
+border-radius:30px;
+border:2px solid #fff;
+background:#000;
+color:#fff;
+text-align:center;
+font-size:16px;
+outline:none;
+margin-bottom:20px;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:15px;
+border-radius:30px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+margin-bottom:15px;
+}
+.btn-main{
+background:#fff;
+color:#000;
+border:none;
+}
+.btn-outline{
+background:#000;
+color:#fff;
+border:2px solid #fff;
+}
+button:hover{
+transform:scale(1.05);
+}
+
+/* VIDEO BOX */
+.video-box{
+width:100%;
+height:260px;
+border:3px solid #fff;
+border-radius:35px;
+overflow:hidden;
+margin-top:130px;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.video-box video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* MENU */
+.menu-box{
+width:100%;
+border:3px solid #fff;
+border-radius:35px;
+padding:25px;
+margin-top:20px;
+text-align:center;
+}
+
+.loading-text{
+margin-top:25px;
+letter-spacing:8px;
+font-size:14px;
+}
+
+.hidden{
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginPage">
+<div class="logo">
+<img src="dar.jpg">
+</div>
+<h1>AKSES KEY</h1>
+<input type="password" id="keyInput" placeholder="Masukkan Key">
+<button class="btn-main" onclick="checkKey()">MULAI</button>
+</div>
+
+<!-- LOADING -->
+<div class="container hidden" id="loadingPage">
+<div class="video-box">
+<video id="loadingVideo" autoplay muted playsinline>
+<source src="secreen.mp4" type="video/mp4">
+</video>
+</div>
+<div class="loading-text">LOADING...</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="container hidden" id="dashboardPage">
+<div class="logo">
+<img src="dar.jpg">
+</div>
+
+<h1>DARCRASHER<br><span class="sub">MURBUG MENU</span></h1>
+
+<div class="menu-box">
+<button class="btn-outline" onclick="openTelegram()">MURBUG</button>
+<button class="btn-outline" onclick="openWhatsapp()">SALURAN</button>
+<button class="btn-outline" onclick="logout()">LOG OUT</button>
+</div>
+</div>
+
+<script>
+const VALID_KEY="VIKK2026X7";
+
+/* AUTO LOGIN */
+window.onload=function(){
+if(localStorage.getItem("login")==="true"){
+showDashboard();
+}
+}
+
+/* CEK KEY */
+function checkKey(){
+let key=document.getElementById("keyInput").value;
+if(key===VALID_KEY){
+localStorage.setItem("login","true");
+showLoading();
+}else{
+alert("Key Salah!");
+}
+}
+
+/* LOADING */
+function showLoading(){
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("loadingPage").classList.remove("hidden");
+
+let video=document.getElementById("loadingVideo");
+
+/* mulai video */
+video.play().then(()=>{
+setTimeout(()=>{
+video.muted=false;   // coba aktifkan suara otomatis
+},400);
+}).catch(()=>{});
+
+/* lanjut dashboard saat selesai */
+video.onended=function(){
+showDashboard();
+}
+
+/* fallback kalau video error */
+video.onerror=function(){
+setTimeout(showDashboard,3000);
+}
+}
+
+/* DASHBOARD */
+function showDashboard(){
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("loadingPage").classList.add("hidden");
+document.getElementById("dashboardPage").classList.remove("hidden");
+}
+
+/* TOMBOL */
+function openTelegram(){
+window.location.href="https://t.me/+hBAl9L0i2OU0Nzll";
+}
+
+function openWhatsapp(){
+window.location.href="https://whatsapp.com/channel/0029Vb6kIeiFSAtD21ZgWx06";
+}
+
+function logout(){
+localStorage.removeItem("login");
+location.reload();
+}
+</script>
+
+</body>
+</html>
